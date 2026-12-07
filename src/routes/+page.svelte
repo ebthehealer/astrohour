@@ -287,6 +287,7 @@
               </div>
           </div>
         </div>
+        <button class="win-btn" on:click={async () => { await getCurrentWindow().minimize(); }} title="Minimize" aria-label="Minimize">&#x2013;</button>
         <button class="win-btn close" on:click={async () => { await getCurrentWindow().hide(); }} title="Close to tray">&#x2715;</button>
       </header>
 
@@ -484,8 +485,8 @@
     margin-top: 3px;
   }
   .mins { color: var(--accent); margin-left: 8px; font-weight: 600; }
-  /* Close button (frameless window) */
-  .win-btn.close {
+  /* Minimize / close buttons (frameless window) */
+  .win-btn {
     background: none;
     border: none;
     font-size: 15px;
@@ -498,6 +499,7 @@
     display: flex;
     align-items: center;
   }
+  .win-btn:hover { background: var(--bg-hover, rgba(128,128,128,.2)); color: var(--text-primary); }
   .win-btn.close:hover { background: var(--danger); color: #fff; }
 
   /* ── Day + moon */
